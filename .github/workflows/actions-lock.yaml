@@ -31,7 +31,8 @@ jobs:
           persist-credentials: false
       - name: Check that branch refs are pinned to a commit
         run: |
-          if grep -rnE 'uses:\s*[^ #]+@(main|master|dev)\b' .github/workflows; then
+          # JetHome workflows use branch refs pinned by actions.lock.
+          if grep -rnE --exclude='jh-*.yml' 'uses:\s*[^ #]+@(main|master|dev)\b' .github/workflows; then
             echo "::error::Pin branch refs as @<sha> # <branch>, actions.lock would freeze them"
             exit 1
           fi

@@ -31,4 +31,6 @@ class EvaluateCustomUpdateSource(EvaluateBase):
 
     async def evaluate(self) -> bool:
         """Run evaluation."""
-        return bool(self.sys_version_url or self.sys_os_update_repo)
+        # JetHub OS passes the JetHome version file as SUPERVISOR_VERSION_URL:
+        # that is the supported update source of JetHub builds.
+        return bool(self.sys_os_update_repo)

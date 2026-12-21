@@ -17,7 +17,7 @@ from supervisor.resolution.evaluations.custom_update_source import (
         pytest.param({}, False, id="none"),
         pytest.param(
             {"SUPERVISOR_VERSION_URL": "https://example.org/{channel}.json"},
-            True,
+            False,
             id="version_url",
         ),
         pytest.param(

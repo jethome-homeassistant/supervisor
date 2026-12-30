@@ -7,7 +7,7 @@ jobs:
     runs-on: ${{ vars.RUNNER }}
     steps:
       - name: Delete workflow runs
-        uses: uuuuuundefined/delete-workflow-runs@main
+        uses: uuuuuundefined/delete-workflow-runs@083e0fb4217f0443ffcb3682750c34b6bfc1d03c # main
         with:
           token: ${{ github.token }}
           repository: ${{ github.repository }}

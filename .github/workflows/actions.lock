@@ -35,7 +35,7 @@ workflows:
         - 'jethome-homeassistant/actions@2026.11.0'
         - 'jethome-homeassistant/wheels@2026.07.0'
     '.github/workflows/jh-cleanactions.yml':
-        - 'uuuuuundefined/delete-workflow-runs@main'
+        - 'uuuuuundefined/delete-workflow-runs@083e0fb4217f0443ffcb3682750c34b6bfc1d03c'
     '.github/workflows/lock.yml':
         - 'dessant/lock-threads@v6.0.2'
     '.github/workflows/release-drafter.yml':
@@ -195,7 +195,7 @@ dependencies:
         commit: 'sha1-881c63bd87e38389154debd8331404ce7ca8a3ab'
         owner_id: 71096353
         repo_id: 351211695
-    'uuuuuundefined/delete-workflow-runs@main':
+    'uuuuuundefined/delete-workflow-runs@083e0fb4217f0443ffcb3682750c34b6bfc1d03c':
         ref: 'main'
         commit: 'sha1-083e0fb4217f0443ffcb3682750c34b6bfc1d03c'
         owner_id: 39209399

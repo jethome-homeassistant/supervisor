@@ -37,6 +37,7 @@ from ..const import (
     ATTR_UUID,
     ATTR_VERSION,
     ATTR_WATCHDOG,
+    CORE_IMAGE,
     FILE_HASSIO_HOMEASSISTANT,
     BusEvent,
     HomeAssistantUser,
@@ -217,7 +218,7 @@ class HomeAssistant(FileConfiguration, CoreSysAttributes):
         """Return the default image for this system."""
         if self.sys_version_url and (image := self.sys_updater.image_homeassistant):
             return image
-        return f"ghcr.io/jethome-homeassistant/{self.sys_machine}-homeassistant"
+        return CORE_IMAGE.format(machine=self.sys_machine)
 
     @property
     def default_image_known(self) -> bool:

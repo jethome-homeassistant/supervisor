@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import logging
 
-from ..const import ATTR_FORCE_SECURITY, ATTR_PWNED, FILE_HASSIO_SECURITY
+from ..const import ATTR_FORCE_SECURITY, ATTR_PWNED, FILE_HASSIO_SECURITY, PWNED_CHECK
 from ..coresys import CoreSys, CoreSysAttributes
 from ..exceptions import PwnedError, PwnedSecret
 from ..utils.common import FileConfiguration
@@ -44,6 +44,15 @@ class Security(FileConfiguration, CoreSysAttributes):
 
     async def verify_secret(self, pwned_hash: str) -> None:
         """Verify pwned state of a secret."""
-        if not self.pwned:
-            _LOGGER.debug("Have I Been Pwned check disabled for JetHub build")
+        if not PWNED_CHECK or not self.pwned:
+            _LOGGER.debug("Disabled pwned, skip validation")
+            return
+
+        try:
+            await check_pwned_password(self.sys_websession, pwned_hash)
+        except PwnedSecret:
+            raise
+        except PwnedError:
+            if self.force:
+                raise
             return

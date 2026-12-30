@@ -35,6 +35,10 @@ URL_HASSIO_VERSION = "https://haversion.jethome.ru/{channel}.json"
 URL_GITHUB_RELEASES = "https://api.github.com/repos/{repo}/releases?per_page=100"
 URL_GITHUB_RELEASE_BY_TAG = "https://api.github.com/repos/{repo}/releases/tags/{tag}"
 
+CORE_IMAGE = "ghcr.io/jethome-homeassistant/{machine}-homeassistant"
+# JetHub builds never query Have I Been Pwned: the UI has no switch for it
+PWNED_CHECK = False
+
 SUPERVISOR_DATA = Path("/data")
 
 FILE_HASSIO_ADDONS = Path(SUPERVISOR_DATA, "addons.json")

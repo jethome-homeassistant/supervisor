@@ -36,6 +36,9 @@ workflows:
         - 'jethome-homeassistant/wheels@2026.07.0'
     '.github/workflows/jh-cleanactions.yml':
         - 'uuuuuundefined/delete-workflow-runs@083e0fb4217f0443ffcb3682750c34b6bfc1d03c'
+    '.github/workflows/jh-tests.yml':
+        - 'actions/checkout@v7.0.1'
+        - 'actions/setup-python@v7.1.0'
     '.github/workflows/lock.yml':
         - 'dessant/lock-threads@v6.0.2'
     '.github/workflows/release-drafter.yml':

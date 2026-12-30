@@ -126,6 +126,30 @@ def blockbuster(request: pytest.FixtureRequest) -> BlockBuster | None:
 
 
 @pytest.fixture(autouse=True)
+def jethub_defaults() -> Generator[None]:
+    """Run the upstream tests with the upstream defaults JetHub builds replace.
+
+    tests/test_jethub.py overrides this fixture and checks the JetHub values.
+    """
+    version_url = "https://version.home-assistant.io"
+    with (
+        patch(
+            "supervisor.homeassistant.module.CORE_IMAGE",
+            "ghcr.io/home-assistant/{machine}-homeassistant",
+        ),
+        patch("supervisor.security.module.PWNED_CHECK", True),
+        patch(
+            "supervisor.supervisor.URL_HASSIO_APPARMOR",
+            f"{version_url}/apparmor_{{channel}}.txt",
+        ),
+        patch(
+            "supervisor.updater.URL_HASSIO_VERSION", f"{version_url}/{{channel}}.json"
+        ),
+    ):
+        yield
+
+
+@pytest.fixture(autouse=True)
 def _clear_aiohttp_middleware_cache() -> Generator[None]:
     """Clear aiohttp's process-wide middleware-build cache after each test.
 
